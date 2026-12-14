@@ -128,7 +128,7 @@ class MainActivity : Activity() {
         if (intent?.getBooleanExtra(EXTRA_AUTOSTART, false) != true) return
         val ip = intent.getStringExtra(EXTRA_PC_IP) ?: SenderService.DEFAULT_PC_IP
         val port = intent.getIntExtra(EXTRA_PC_PORT, SenderService.DEFAULT_PC_PORT)
-        val backend = intent.getStringExtra(EXTRA_BACKEND) ?: SenderService.BACKEND_MOCK
+        val backend = intent.getStringExtra(EXTRA_BACKEND) ?: SenderService.BACKEND_OPENXR
         ipInput.setText(ip)
         portInput.setText(port.toString())
         startXrIfNeeded(backend)

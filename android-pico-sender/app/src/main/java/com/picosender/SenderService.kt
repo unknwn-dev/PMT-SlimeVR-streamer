@@ -40,7 +40,7 @@ class SenderService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val pcIp = intent?.getStringExtra(EXTRA_PC_IP) ?: DEFAULT_PC_IP
         val pcPort = intent?.getIntExtra(EXTRA_PC_PORT, DEFAULT_PC_PORT) ?: DEFAULT_PC_PORT
-        val backendName = intent?.getStringExtra(EXTRA_BACKEND) ?: BACKEND_MOCK
+        val backendName = intent?.getStringExtra(EXTRA_BACKEND) ?: BACKEND_OPENXR
 
         startAsForeground(pcIp, pcPort)
 

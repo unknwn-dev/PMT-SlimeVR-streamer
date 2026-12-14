@@ -49,10 +49,6 @@ PICO Motion Trackers ──> PICO 4 Ultra (Kotlin sender, OpenXR body tracking)
   hip/knee joint fix).
 - **Self-test mode** (`--selftest`) on the receiver to validate conversion
   math offline.
-- **Probe tooling** in `tools/`: `probe-pico.ps1` / `probe-pico.md`
-  (read-only ADB probes of PICO system services) and `osc_listener.py`
-  (stdlib-only OSC packet sniffer).
-
 ## Repository Layout
 
 | Path | Contents |
@@ -60,7 +56,6 @@ PICO Motion Trackers ──> PICO 4 Ultra (Kotlin sender, OpenXR body tracking)
 | `android-pico-sender/` | Kotlin/Android sender app (`com.picosender`), native `probe.cpp` OpenXR probe, Gradle build |
 | `android-pico-sender/third_party/OpenXR-SDK-main/` | Khronos OpenXR SDK (headers + loader, built via CMake) |
 | `pc-steamvr-receiver/` | C#/.NET 9 receiver: `Program.cs`, `Protocol/`, `SlimeVr/`, `Math3D/`, `Sim/` |
-| `tools/` | ADB probe script + docs, OSC listener |
 | `README.md` | This file |
 
 ## Prerequisites
@@ -90,6 +85,9 @@ PICO Motion Trackers ──> PICO 4 Ultra (Kotlin sender, OpenXR body tracking)
    address `127.0.0.1`) and assign tracker designations:
    `#1 = waist`, `#2 = left_lower_leg`, `#3 = right_lower_leg`,
    `#4 = left_upper_leg`, `#5 = right_upper_leg`, `#6 = chest`.
+3. **Calibrate facing once:** sit facing your SteamVR forward direction and
+   press **Ctrl+Alt+Shift+U** (SlimeVR yaw reset). This replaces the receiver's
+   head-alignment (see Diagnostics).
 3. **Build and start the receiver** (see below).
 4. **Install and start the sender** (see below).
 
@@ -139,13 +137,6 @@ Expected console output: `[recv] listening ... udp/9500`,
 `[osc ] forwarding to slimevr at 127.0.0.1:9001`, then periodic
 `[stats]` / `[move]` meter lines.
 
-### Optional probes
-
-```powershell
-.\tools\probe-pico.ps1      # read-only ADB system-service probes
-python tools\osc_listener.py  # stdlib-only OSC sniffer (dev tool)
-```
-
 ## Wire Protocol (sender → receiver, UDP 9500)
 
 Little-endian datagram, magic `PTR1`:
@@ -175,6 +166,11 @@ Tracker id → PICO joint: `1←pelvis(0)`, `2←L knee(4)`, `3←R knee(5)`,
   > percentage — per-tracker battery % is only shown in the headset UI.
 - SlimeVR resets: yaw `Ctrl+Alt+Shift+U`, full `Ctrl+Alt+Shift+Y`,
   mounting `Ctrl+Alt+Shift+I`.
+- **Head-align is OFF by default** (confirmed bug: SlimeVR's head-alignment
+  leaks head *pitch* into the global offset — looking down rotated every
+  tracker even though the body was still). Calibrate with a one-time yaw
+  reset instead; `--head-align` re-enables the old behavior experimentally,
+  `--yaw-offset <deg>` applies a static manual yaw.
 - Firewall: UDP 9500 must be reachable on the PC (sender targets
   `<pc_ip>:9500`).
 
@@ -195,7 +191,6 @@ checked for an OSI-approved license compatible with GPL-3.0.
 | Gradle | 8.10.2 (wrapper `distributionUrl`) | Apache-2.0 | ✅ PASS | Build-time only; wrapper JAR/scripts not committed |
 | Android SDK / NDK / CMake / JDK | SDK 34, NDK 27.2.12479018, CMake 3.22.1, JDK 17 | Apache-2.0 (NDK: Apache-2.0 WITH LLVM-exception) | ✅ PASS | Build-time toolchain |
 | .NET 9 SDK / runtime | `net9.0` TFM | MIT | ✅ PASS | **No NuGet `PackageReference` exists** — zero third-party packages |
-| Python 3 (tools/osc_listener.py) | stdlib only (`socket`, `struct`, `sys`, `time`) | PSF-2.0 | ✅ PASS | Dev tool, not distributed with the app |
 
 **Runtime integrations (not linked, not redistributed):**
 

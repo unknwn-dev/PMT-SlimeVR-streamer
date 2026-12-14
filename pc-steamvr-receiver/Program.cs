@@ -267,7 +267,9 @@ public static class Program
               --listen-port <n>     UDP port for tracker frames from the headset   (default 9500)
               --slime-host <ip>     SlimeVR OSC input host                        (default 127.0.0.1)
               --slime-port <n>      SlimeVR OSC input port                        (default 9001)
-              --no-head-align       disable automatic space alignment via head messages
+              --head-align          enable head-message alignment (experimental:
+                                    leaks head pitch into all trackers — off by default)
+              --no-head-align       explicit alias for the default (off)
               --yaw-offset <deg>    manual yaw rotation applied to all poses      (default 0)
               --pos-offset <x,y,z>  manual position offset in meters              (default 0,0,0)
               --sim                 run the built-in mock tracker simulator instead of listening
@@ -284,7 +286,10 @@ public static class Program
         public int ListenPort { get; private set; } = 9500;
         public string SlimeHost { get; private set; } = "127.0.0.1";
         public int SlimePort { get; private set; } = 9001;
-        public bool HeadAlign { get; private set; } = true;
+        // Off by default: SlimeVR's head-align picks up head PITCH from the HMD
+        // and rotates EVERY tracker when the user looks down (confirmed live).
+        // A one-time SlimeVR yaw reset (Ctrl+Alt+Shift+U) calibrates instead.
+        public bool HeadAlign { get; private set; } = false;
         public float YawOffsetDeg { get; private set; }
         public Vec3 PositionOffset { get; private set; }
         public bool Sim { get; private set; }
@@ -326,6 +331,9 @@ public static class Program
                         break;
                     case "--no-head-align":
                         o.HeadAlign = false;
+                        break;
+                    case "--head-align":
+                        o.HeadAlign = true;
                         break;
                     case "--yaw-offset":
                         if (!float.TryParse(Next("--yaw-offset"), System.Globalization.NumberStyles.Float,
