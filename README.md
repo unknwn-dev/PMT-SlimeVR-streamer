@@ -1,5 +1,7 @@
 # PICO Motion Tracker Bridge — SlimeVR / SteamVR Full-Body Tracking
 
+# IT WAS VIBECODED AND TESTED ONLY ON PICO 4 ULTRA
+
 Stream body-pose data from a **PICO 4 Ultra** headset's Motion Trackers to a PC
 over local Wi-Fi and inject it into **SlimeVR Server** as virtual Vive Trackers,
 giving you full-body tracking in SteamVR — **without Steam Link carrying the
