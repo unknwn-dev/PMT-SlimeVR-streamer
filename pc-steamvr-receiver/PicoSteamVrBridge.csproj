@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PicoSteamVrBridge</RootNamespace>
+    <AssemblyName>PicoSteamVrBridge</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <Version>0.1.0</Version>
+    <Description>Receives PICO Motion Tracker poses over UDP and injects them into SlimeVR via VRChat OSC, which exports them to SteamVR as virtual trackers.</Description>
+  </PropertyGroup>
+
+</Project>

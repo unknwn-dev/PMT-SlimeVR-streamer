@@ -1,0 +1,69 @@
+# ============================
+# Android / Gradle (android-pico-sender)
+# ============================
+.gradle/
+build/
+app/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.keystore
+!debug.keystore
+
+# ============================
+# .NET / C# (pc-steamvr-receiver)
+# ============================
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# ============================
+# Native / CMake (out-of-tree builds)
+# ============================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+openxr-sdk/
+
+# ============================
+# Python (tools/osc_listener.py)
+# ============================
+__pycache__/
+*.pyc
+
+# ============================
+# Runtime logs & local artifacts
+# ============================
+*.log
+*.log.err
+receiver-live.log*
+slimevr_out*.csv
+
+# ============================
+# Secrets & local env
+# ============================
+.env
+.env.*
+*.pem
+*.p12
+
+# ============================
+# IDEs & editors
+# ============================
+.vs/
+.vscode/
+.idea/
+*.iml
+*.swp
+
+# ============================
+# OS artifacts
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
